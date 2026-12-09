@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernpfad Zellteilung – Mitose und Meiose (Bio 10)</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5b6478; --line:#d9dde6; --bg:#f7f5f0; --card:#ffffff;
+  --mit:#17808a; --mit-l:#e2f3f4; --mei:#b4532a; --mei-l:#fbeee6;
+  --blue:#2f6fb5; --red:#c8323c; --ok:#2e7d32; --ok-l:#e6f4e7; --bad:#b3261e; --bad-l:#fbe9e7;
+  --acc:var(--mit); --acc-l:var(--mit-l);
+}
+body.meiose{ --acc:var(--mei); --acc-l:var(--mei-l); }
+*{box-sizing:border-box}
+html{font-size:clamp(16px,1.25vw,24px)}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:1rem;padding:.5rem 1.2rem}
+.brand{font-weight:700;font-size:1.05rem;white-space:nowrap}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.7rem}
+.lessons{display:flex;gap:.4rem;margin-left:auto}
+.lessons button{font:inherit;font-size:.85rem;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.35rem 1rem;cursor:pointer;color:var(--muted)}
+.lessons button.on[data-l="mitose"]{border-color:var(--mit);background:var(--mit);color:#fff}
+.lessons button.on[data-l="meiose"]{border-color:var(--mei);background:var(--mei);color:#fff}
+.iconbtn{font:inherit;font-size:.8rem;border:1px solid var(--line);background:#fff;border-radius:8px;padding:.35rem .6rem;cursor:pointer}
+.stations{display:flex;gap:.35rem;padding:.35rem 1.2rem .6rem;overflow-x:auto}
+.stations button{font:inherit;font-size:.75rem;border:none;background:var(--acc-l);color:var(--ink);border-radius:8px;padding:.35rem .7rem;cursor:pointer;white-space:nowrap}
+.stations button b{display:inline-block;min-width:1.3em;height:1.3em;line-height:1.3em;border-radius:50%;background:#fff;text-align:center;margin-right:.35em;color:var(--acc)}
+.stations button.on{background:var(--acc);color:#fff}
+main{max-width:1500px;margin:0 auto;padding:1.2rem 1.6rem 6rem}
+section.st{display:none;animation:fade .25s ease}
+section.st.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h1{font-size:1.9rem;margin:.2rem 0 .3rem;line-height:1.15}
+h1 .kicker{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h2{font-size:1.25rem;margin:1.2rem 0 .5rem}
+p.lead{font-size:1.1rem;color:var(--muted);margin:.2rem 0 1rem;max-width:60em}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.card.acc{border-left:6px solid var(--acc)}
+.ex{display:flex;flex-direction:column;gap:.3rem}
+.ex .emo{font-size:2rem;line-height:1}
+.ex .fact{font-size:.85rem;color:var(--muted)}
+.box{border-radius:14px;padding:.9rem 1.1rem;margin:1rem 0}
+.box.rule{background:#fff7d6;border:2px solid #e8c547}
+.box.rule h3{margin:0 0 .3rem}
+.box.warn{background:var(--bad-l);border:2px solid #e3a59f}
+.box.info{background:var(--acc-l);border:2px solid var(--acc)}
+.big{font-size:1.25rem;font-weight:700}
+.tag{display:inline-block;border-radius:6px;padding:.05rem .45rem;font-size:.8em;font-weight:700}
+.tag.mit{background:var(--mit);color:#fff}.tag.mei{background:var(--mei);color:#fff}
+.tag.n2{background:#3a4a6b;color:#fff}.tag.n1{background:#8a5a9e;color:#fff}
+.btn{font:inherit;border:none;border-radius:10px;padding:.55rem 1rem;background:var(--acc);color:#fff;cursor:pointer;font-weight:600}
+.btn.ghost{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.btn:disabled{opacity:.35;cursor:default}
+video{width:100%;max-height:70vh;background:#000;border-radius:14px;display:block}
+.vidwrap{position:relative}
+.vidmsg{display:none;padding:1rem;background:var(--bad-l);border-radius:12px;margin-top:.5rem}
+/* stepper */
+.stepper{display:grid;grid-template-columns:1.8fr 1fr;gap:1rem;align-items:start}
+@media (max-width:1000px){.stepper{grid-template-columns:1fr}}
+.stage svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+.stagebar{display:flex;gap:.3rem;flex-wrap:wrap;margin:.6rem 0}
+.stagebar button{font:inherit;font-size:.72rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.25rem .65rem;cursor:pointer}
+.stagebar button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.counter{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem}
+.counter h3{margin:0 0 .2rem;font-size:1.15rem}
+.counter .desc{font-size:.92rem;margin:.2rem 0 .8rem}
+.ctab{width:100%;border-collapse:collapse;font-size:.88rem}
+.ctab td{padding:.35rem .3rem;border-top:1px solid var(--line);vertical-align:top}
+.ctab td:first-child{color:var(--muted);width:42%}
+.ctab td.v{font-weight:700;font-size:1.15rem}
+.ctab td.m{color:var(--muted);font-size:.8rem;text-align:right;white-space:nowrap}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:.4rem}
+.legend i{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-1px;margin-right:.3em}
+/* quizzes */
+.choices{display:flex;gap:.5rem;flex-wrap:wrap}
+.sortcard{display:flex;align-items:center;gap:.8rem;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
+.sortcard .t{flex:1}
+.sortcard .fb{font-size:.82rem;margin-top:.2rem;display:none}
+.sortcard.ok{background:var(--ok-l);border-color:#9fd0a2}.sortcard.ok .fb{display:block;color:var(--ok)}
+.sortcard.no{background:var(--bad-l);border-color:#e3a59f}.sortcard.no .fb{display:block;color:var(--bad)}
+.sortcard button{font:inherit;font-size:.8rem;border-radius:8px;padding:.3rem .7rem;cursor:pointer;border:2px solid}
+.sortcard button.m1{border-color:var(--mit);color:var(--mit);background:#fff}
+.sortcard button.m2{border-color:var(--mei);color:var(--mei);background:#fff}
+.reveal{display:none}
+.reveal.on{display:block;animation:fade .25s}
+details.sol{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.6rem 0;overflow:hidden}
+details.sol summary{cursor:pointer;padding:.75rem 1rem;font-weight:700;list-style:none;display:flex;align-items:center;gap:.6rem}
+details.sol summary::before{content:"▸";color:var(--acc);transition:transform .2s}
+details.sol[open] summary::before{transform:rotate(90deg)}
+details.sol[open] summary{background:var(--acc-l)}
+details.sol .body{padding:.6rem 1.1rem 1rem}
+table.t{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+table.t th{background:var(--acc-l)}
+table.t td.c{text-align:center}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.navfoot{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:.5rem 1.4rem;z-index:10}
+.navfoot .where{font-size:.8rem;color:var(--muted)}
+.gen{display:flex;gap:.6rem;align-items:flex-end;flex-wrap:wrap;margin:1rem 0}
+.gen .col{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;text-align:center;min-width:7.5rem}
+.gen .col .num{font-size:1.8rem;font-weight:800}
+.gen .col.badc .num{color:var(--bad)}
+.gen .col.goodc .num{color:var(--ok)}
+.qa{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem;text-align:center}
+.qa svg{width:100%;height:auto}
+.qa .ans{display:none;font-weight:700;color:var(--ok);margin-top:.3rem}
+.qa.on .ans{display:block}
+.small{font-size:.8rem;color:var(--muted)}
+.cmp td:nth-child(2){background:#f1fafa}.cmp td:nth-child(3){background:#fdf5f0}
+.kbd{font-size:.7rem;color:var(--muted)}
+footer.cred{font-size:.7rem;color:var(--muted);text-align:center;margin-top:2rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand">Zellteilung – Lernpfad<small>Biologie Klasse 10</small></div>
+    <div class="lessons">
+      <button data-l="mitose" class="on">Stunde 1: Mitose</button>
+      <button data-l="meiose">Stunde 2: Meiose</button>
+    </div>
+    <button class="iconbtn" id="fsbtn" title="Vollbild (Taste F)">⛶ Vollbild</button>
+  </div>
+  <nav class="stations" id="stations"></nav>
+</header>
+
+<main>
+<!-- ======================= STUNDE 1: MITOSE ======================= -->
+<section class="st" data-l="mitose" data-t="Wozu Zellteilung?">
+  <h1><span class="kicker">Stunde 1 · Station 1</span>Du bestehst aus rund 30 Billionen Zellen – und alle stammen von einer einzigen ab.</h1>
+  <p class="lead">Aus der befruchteten Eizelle (Zygote) entsteht durch Zellteilungen ein ganzer Mensch. Und auch in dir teilen sich jede Sekunde Millionen Zellen. Diese Teilung der <b>Körperzellen</b> heißt <span class="tag mit">Mitose</span>.</p>
+  <div class="grid g4">
+    <div class="card ex"><div class="emo">👶</div><h3>Wachstum</h3><div>Aus der Zygote wird ein Embryo, aus dem Kind ein Erwachsener.</div><div class="fact">Jede neue Zelle erhält die vollständige Erbinformation.</div></div>
+    <div class="card ex"><div class="emo">🩹</div><h3>Wundheilung</h3><div>Nach einer Schürfwunde teilen sich die Hautzellen am Wundrand und schließen die Lücke.</div><div class="fact">Die Oberhaut erneuert sich etwa alle 4 Wochen komplett.</div></div>
+    <div class="card ex"><div class="emo">🩸</div><h3>Blutbildung</h3><div>Im Knochenmark teilen sich Stammzellen ständig und bilden neue Blutzellen.</div><div class="fact">Es entstehen ca. 2 Millionen rote Blutkörperchen pro Sekunde.</div></div>
+    <div class="card ex"><div class="emo">🍽️</div><h3>Erneuerung</h3><div>Die Zellen der Darmschleimhaut werden stark beansprucht und laufend ersetzt.</div><div class="fact">Sie werden etwa alle 3–5 Tage ausgetauscht.</div></div>
+    <div class="card ex"><div class="emo">💇</div><h3>Haare &amp; Nägel</h3><div>In der Haarwurzel teilen sich Zellen – das Haar wächst nach.</div><div class="fact">ca. 1 cm pro Monat</div></div>
+    <div class="card ex"><div class="emo">🧅</div><h3>Pflanzen</h3><div>In der Wurzelspitze teilen sich Zellen besonders häufig.</div><div class="fact">Die Fotos im Buch zeigen solche Pflanzenzellen.</div></div>
+    <div class="card ex"><div class="emo">🦠</div><h3>Einzeller</h3><div>Eine Amöbe teilt sich durch Mitose in zwei Amöben.</div><div class="fact">ungeschlechtliche Fortpflanzung</div></div>
+    <div class="card ex" style="background:#f3f3f3"><div class="emo">🧠</div><h3>Ausnahme</h3><div>Die meisten Nervenzellen teilen sich nach der Entwicklung nicht mehr.</div><div class="fact">Deshalb heilen Schäden im Gehirn schlecht.</div></div>
+  </div>
+  <div class="box rule">
+    <h3>Merke</h3>
+    <div class="big">Mitose findet in den <u>Körperzellen</u> statt: überall dort, wo etwas wächst, heilt oder erneuert wird.</div>
+    <div>Aus einer Zelle entstehen <b>zwei genetisch identische Tochterzellen</b> mit der gleichen Chromosomenzahl wie die Mutterzelle (beim Menschen: 46).</div>
+  </div>
+  <p class="small">→ Arbeitsblatt Mitose, Aufgabe 1</p>
+</section>
+
+<section class="st" data-l="mitose" data-t="Chromosomen zählen">
+  <h1><span class="kicker">Stunde 1 · Station 2</span>Chromosomen richtig zählen</h1>
+  <p class="lead">Ein Chromosom kann aus <b>einem</b> oder aus <b>zwei</b> Chromatiden bestehen. Die Anzahl der Chromosomen ändert sich dadurch <u>nicht</u>.</p>
+  <div class="grid g2">
+    <div class="card">
+      <svg viewBox="0 0 520 260" id="anatomy"></svg>
+    </div>
+    <div>
+      <div class="box rule" style="margin-top:0">
+        <h3>Die Zählregel</h3>
+        <div class="big">Anzahl Chromosomen = Anzahl Zentromere</div>
+        <div>Ein Zwei-Chromatiden-Chromosom ist <b>ein</b> Chromosom (ein Zentromer), nicht zwei!</div>
+      </div>
+      <table class="t">
+        <tr><th>Begriff</th><th>Bedeutung</th></tr>
+        <tr><td><b>Chromatid</b></td><td>ein DNA-Faden (eine „Hälfte“ des Zwei-Chromatiden-Chromosoms)</td></tr>
+        <tr><td><b>Zentromer</b></td><td>Einschnürungsstelle, hält die beiden Chromatiden zusammen</td></tr>
+        <tr><td><b>Ein-Chromatid-Chromosom</b></td><td>Chromosom aus 1 Chromatid: nach der Teilung (Arbeitsform)</td></tr>
+        <tr><td><b>Zwei-Chromatiden-Chromosom</b></td><td>Chromosom aus 2 <u>identischen</u> Chromatiden: nach der Verdopplung, vor der Teilung</td></tr>
+        <tr><td><b>homologe Chromosomen</b></td><td>gleich gebautes Paar: eins vom Vater (blau), eins von der Mutter (rot)</td></tr>
+        <tr><td><b>diploid (2n)</b></td><td>von jedem Chromosom zwei Exemplare: Mensch 2n = 46 (23 Paare)</td></tr>
+      </table>
+    </div>
+  </div>
+  <h2>Zähltraining: Wie viele Chromosomen? Wie viele Chromatiden? <span class="small">(Bild anklicken für die Lösung)</span></h2>
+  <div class="grid g4" id="countquiz"></div>
+  <p class="small">→ Arbeitsblatt Mitose, Aufgabe 2</p>
+</section>
+
+<section class="st" data-l="mitose" data-t="Film: Mitose">
+  <h1><span class="kicker">Stunde 1 · Station 3</span>Film: Mitose</h1>
+  <div class="grid" style="grid-template-columns:2.2fr 1fr">
+    <div class="vidwrap">
+      <video controls preload="metadata" src="videos/kap3_Mitose.mp4"></video>
+      <div class="vidmsg">Der Film wurde nicht gefunden. Der Ordner <b>videos</b> muss im selben Ordner liegen wie diese HTML-Datei (ZIP-Datei vorher vollständig entpacken).</div>
+    </div>
+    <div class="card acc">
+      <h3>Beobachtungsauftrag</h3>
+      <ol>
+        <li>Notiere die <b>Reihenfolge</b> der Phasen.</li>
+        <li>Achte darauf: Wann sind die Chromosomen <b>Zwei-Chromatiden-</b>, wann <b>Ein-Chromatid-Chromosomen</b>?</li>
+        <li>Wie lange dauert eine Zellteilung ungefähr?</li>
+      </ol>
+      <p class="small">→ Arbeitsblatt Mitose, Aufgabe 3</p>
+    </div>
+  </div>
+</section>
+
+<section class="st" data-l="mitose" data-t="Mitose Schritt für Schritt">
+  <h1><span class="kicker">Stunde 1 · Station 4</span>Mitose Schritt für Schritt</h1>
+  <div class="stepper" data-stepper="mitose">
+    <div class="stage"><svg viewBox="0 0 800 360"></svg>
+      <div class="stagebar"></div>
+      <div style="display:flex;gap:.5rem"><button class="btn ghost prev">◀ zurück</button><button class="btn next">weiter ▶</button></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>väterlicher Herkunft</span><span><i style="background:var(--red)"></i>mütterlicher Herkunft</span><span>Modell mit 2n = 4 (Mensch: 2n = 46)</span></div>
+    </div>
+    <div class="counter"></div>
+  </div>
+</section>
+
+<section class="st" data-l="mitose" data-t="Zellzyklus">
+  <h1><span class="kicker">Stunde 1 · Station 5</span>Der Zellzyklus: Wann wird verdoppelt?</h1>
+  <p class="lead">Zwischen zwei Mitosen liegt die <b>Interphase</b>. In ihr arbeitet die Zelle und verdoppelt ihre Erbinformation, damit jede Tochterzelle später einen vollständigen Satz bekommt.</p>
+  <div class="grid g2">
+    <div class="card"><svg viewBox="0 0 460 460" id="cycle"></svg></div>
+    <div>
+      <table class="t">
+        <tr><th>Abschnitt</th><th>Was passiert?</th><th>Chromosomen (Mensch)</th></tr>
+        <tr><td><b>G1-Phase</b></td><td>Zelle wächst, arbeitet</td><td>46 Ein-Chromatid-Chr.<br><span class="small">46 Chromatiden</span></td></tr>
+        <tr><td><b>S-Phase</b></td><td>Verdopplung der DNA: aus jedem Chromatid werden zwei identische</td><td>46 → 46 Zwei-Chromatiden-Chr.<br><span class="small">46 → 92 Chromatiden</span></td></tr>
+        <tr><td><b>G2-Phase</b></td><td>Vorbereitung auf die Teilung</td><td>46 Zwei-Chromatiden-Chr.<br><span class="small">92 Chromatiden</span></td></tr>
+        <tr><td><b>Mitose</b></td><td>Trennung der Chromatiden, Zellteilung</td><td>je Tochterzelle 46 Ein-Chromatid-Chr.</td></tr>
+      </table>
+      <div class="box warn">
+        <b>Typischer Fehler:</b> „Nach der S-Phase hat die Zelle 92 Chromosomen.“<br>
+        <b>Falsch!</b> Es sind <b>92 Chromatiden</b>, aber weiterhin <b>46 Chromosomen</b>, denn es gibt nur 46 Zentromere.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="st" data-l="mitose" data-t="Sicherung AB Mitose">
+  <h1><span class="kicker">Stunde 1 · Sicherung</span>Lösungen Arbeitsblatt Mitose</h1>
+  <details class="sol"><summary>Aufgabe 1: Wo findet Mitose statt?</summary><div class="body">
+    <table class="t">
+      <tr><th>Situation</th><th>Mitose?</th><th>Begründung</th></tr>
+      <tr><td>a) Eine Schürfwunde am Knie heilt.</td><td class="yes">ja</td><td>Hautzellen am Wundrand teilen sich.</td></tr>
+      <tr><td>b) Deine Haare wachsen.</td><td class="yes">ja</td><td>Zellen in der Haarwurzel teilen sich.</td></tr>
+      <tr><td>c) Im Hoden entstehen aus einer Ausgangszelle Spermienzellen mit 23 Chromosomen.</td><td class="no">nein</td><td>Halbierung der Chromosomenzahl → <b>Meiose</b></td></tr>
+      <tr><td>d) Im Knochenmark entstehen neue Blutzellen.</td><td class="yes">ja</td><td>Stammzellen teilen sich ständig.</td></tr>
+      <tr><td>e) Aus der Zygote entsteht ein Embryo.</td><td class="yes">ja</td><td>Wachstum durch viele Mitosen</td></tr>
+      <tr><td>f) Im Eierstock entsteht eine Eizelle mit 23 Chromosomen.</td><td class="no">nein</td><td>Halbierung der Chromosomenzahl → <b>Meiose</b></td></tr>
+      <tr><td>g) Eine Amöbe vermehrt sich.</td><td class="yes">ja</td><td>ungeschlechtliche Fortpflanzung</td></tr>
+      <tr><td>h) Die Wurzelspitze einer Zwiebel wächst.</td><td class="yes">ja</td><td>Pflanzenzellen teilen sich durch Mitose.</td></tr>
+    </table>
+    <p><b>1b)</b> Mitose findet in den <b>Körperzellen</b> statt. Sie dient dem <b>Wachstum</b>, der <b>Erneuerung</b> von Zellen, der <b>Wundheilung</b> und bei Einzellern der <b>ungeschlechtlichen Fortpflanzung</b>.</p>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 2: Bau eines Chromosoms</summary><div class="body">
+    <p>① Chromatid · ② Zentromer · ③ Zwei-Chromatiden-Chromosom · ④ Ein-Chromatid-Chromosom</p>
+    <p><b>Lückentext:</b> Ein Zwei-Chromatiden-Chromosom besteht aus zwei <b>identischen</b> Chromatiden, die am <b>Zentromer</b> zusammengehalten werden. Um die Anzahl der Chromosomen zu bestimmen, zählt man die <b>Zentromere</b>. Eine Zelle mit 46 Zwei-Chromatiden-Chromosomen hat also <b>46</b> Chromosomen und <b>92</b> Chromatiden.</p>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 3: Phasen der Mitose (Film und Buch)</summary><div class="body">
+    <table class="t">
+      <tr><th>Phase</th><th>Was passiert?</th><th>Chromosomen liegen vor als …</th></tr>
+      <tr><td><b>Prophase</b></td><td>Chromosomen verdichten sich (werden sichtbar), Kernhülle und Kernkörperchen lösen sich auf, Spindelfasern bilden sich.</td><td>Zwei-Chromatiden-Chromosomen</td></tr>
+      <tr><td><b>Metaphase</b></td><td>Chromosomen sind maximal verdichtet und werden <b>einzeln</b> in der Äquatorialebene angeordnet.</td><td>Zwei-Chromatiden-Chromosomen</td></tr>
+      <tr><td><b>Anaphase</b></td><td>Spindelfasern verkürzen sich, die Chromatiden jedes Chromosoms werden getrennt und zu den entgegengesetzten Polen gezogen.</td><td>Ein-Chromatid-Chromosomen</td></tr>
+      <tr><td><b>Telophase</b></td><td>Chromosomen entschrauben sich, Kernhüllen bilden sich neu, die Zelle schnürt sich ein → zwei Tochterzellen.</td><td>Ein-Chromatid-Chromosomen</td></tr>
+    </table>
+    <p>Eine Zellteilung dauert ca. 0,5 bis 4 Stunden (Film).</p>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 4: Fotos ordnen (Buch, Material A, Aufgabe 1)</summary><div class="body">
+    <p class="big">C → B → D → A</p>
+    <p>C = Prophase (Chromosomen werden im Kern sichtbar) · B = Metaphase (Chromosomen in der Äquatorialebene) · D = Anaphase (Chromatiden wandern zu den Polen) · A = Telophase (zwei Chromosomengruppen an den Polen, Tochterkerne bilden sich)</p>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 5: Chromosomen zählen in einer Hautzelle</summary><div class="body">
+    <table class="t">
+      <tr><th>Zeitpunkt</th><th>Anzahl Chromosomen</th><th>Ein- oder Zwei-Chromatiden-Chr.?</th><th>Anzahl Chromatiden</th></tr>
+      <tr><td>a) Interphase, kurz nach einer Teilung (G1)</td><td class="c big">46</td><td>Ein-Chromatid</td><td class="c big">46</td></tr>
+      <tr><td>b) Interphase, nach der Verdopplung (G2)</td><td class="c big">46</td><td>Zwei-Chromatiden</td><td class="c big">92</td></tr>
+      <tr><td>c) Metaphase</td><td class="c big">46</td><td>Zwei-Chromatiden</td><td class="c big">92</td></tr>
+      <tr><td>d) jede Tochterzelle nach der Telophase</td><td class="c big">46</td><td>Ein-Chromatid</td><td class="c big">46</td></tr>
+    </table>
+    <p><b>5e) Lena:</b> „Nach der Verdopplung hat die Zelle 92 Chromosomen.“ → <b>Falsch.</b> Die Zelle hat 92 Chromatiden, aber weiterhin 46 Chromosomen, weil jedes Zwei-Chromatiden-Chromosom nur ein Zentromer hat und als <u>ein</u> Chromosom zählt.</p>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 6 ★: Warum sind die Tochterzellen genetisch identisch?</summary><div class="body">
+    <p>In der S-Phase wird jedes Chromatid exakt kopiert: Die beiden Chromatiden eines Zwei-Chromatiden-Chromosoms sind <b>identisch</b>. In der Anaphase werden diese Schwesterchromatiden getrennt, und jede Tochterzelle erhält von <b>jedem</b> der 46 Chromosomen genau eine Kopie. Deshalb haben beide Tochterzellen dieselben 46 Chromosomen mit derselben Erbinformation wie die Mutterzelle.</p>
+  </div></details>
+</section>
+
+<!-- ======================= STUNDE 2: MEIOSE ======================= -->
+<section class="st" data-l="meiose" data-t="Das Problem">
+  <h1><span class="kicker">Stunde 2 · Station 1</span>Was wäre, wenn Eizelle und Spermium 46 Chromosomen hätten?</h1>
+  <p class="lead">Bei der Befruchtung verschmelzen die Zellkerne von Spermienzelle und Eizelle. Die Chromosomen beider Zellen landen in <b>einer</b> Zelle, der Zygote.</p>
+  <div class="gen" id="genrow"></div>
+  <div style="display:flex;gap:.6rem"><button class="btn" id="genbtn">nächste Generation ▶</button><button class="btn ghost" id="genreset">neu</button><button class="btn ghost" id="gensol">So ist es wirklich</button></div>
+  <div class="reveal" id="genreal">
+    <div class="gen">
+      <div class="col goodc"><div class="small">Spermienzelle</div><div class="num">23</div><div class="small">haploid (n)</div></div>
+      <div class="col" style="border:none;background:none"><div class="num">+</div></div>
+      <div class="col goodc"><div class="small">Eizelle</div><div class="num">23</div><div class="small">haploid (n)</div></div>
+      <div class="col" style="border:none;background:none"><div class="num">=</div></div>
+      <div class="col goodc"><div class="small">Zygote</div><div class="num">46</div><div class="small">diploid (2n)</div></div>
+    </div>
+    <div class="box rule"><h3>Merke</h3><div class="big">Bei der Bildung der Geschlechtszellen wird die Chromosomenzahl halbiert: von 46 (diploid) auf 23 (haploid). Dieser Vorgang heißt <span class="tag mei">Meiose</span>.</div><div>griech. <i>meiosis</i> = Verminderung</div></div>
+  </div>
+  <p class="small">→ Arbeitsblatt Meiose, Aufgabe 1</p>
+</section>
+
+<section class="st" data-l="meiose" data-t="Mitose oder Meiose?">
+  <h1><span class="kicker">Stunde 2 · Station 2</span>Mitose oder Meiose? Es kommt auf die Zelle an!</h1>
+  <div class="grid g2">
+    <div class="card" style="border-left:6px solid var(--mit)"><h3><span class="tag mit">Mitose</span> in Körperzellen</h3><div>Haut, Darm, Knochenmark, Leber, Haarwurzel, Embryo …<br><b>46 → 46</b> (diploid bleibt diploid)</div></div>
+    <div class="card" style="border-left:6px solid var(--mei)"><h3><span class="tag mei">Meiose</span> nur in den Keimdrüsen</h3><div><b>Hoden</b> (Spermienzellen) und <b>Eierstöcke</b> (Eizellen)<br><b>46 → 23</b> (diploid wird haploid)</div></div>
+  </div>
+  <h2>Ordne zu: Mitose oder Meiose?</h2>
+  <div class="grid g2" id="sortgame"></div>
+  <div class="box info">
+    <b>Wichtig:</b> Im Hoden und im Eierstock gibt es <u>auch</u> Mitosen, z. B. für die Vermehrung der Ausgangszellen. <b>Meiose</b> ist nur die besondere Teilung, bei der aus einer diploiden Zelle <b>haploide Geschlechtszellen</b> entstehen.
+  </div>
+  <p class="small">→ Arbeitsblatt Meiose, Aufgabe 2</p>
+</section>
+
+<section class="st" data-l="meiose" data-t="Film: Meiose">
+  <h1><span class="kicker">Stunde 2 · Station 3</span>Film: Meiose</h1>
+  <div class="grid" style="grid-template-columns:2.2fr 1fr">
+    <div class="vidwrap">
+      <video controls preload="metadata" src="videos/kap4_Meiose.mp4"></video>
+      <div class="vidmsg">Der Film wurde nicht gefunden. Der Ordner <b>videos</b> muss im selben Ordner liegen wie diese HTML-Datei (ZIP-Datei vorher vollständig entpacken).</div>
+    </div>
+    <div class="card acc">
+      <h3>Beobachtungsauftrag</h3>
+      <ol>
+        <li>Was passiert in der Prophase I mit den homologen Chromosomen?</li>
+        <li>Was wird in der 1. Reifeteilung getrennt, was in der 2.?</li>
+        <li>Wie viele Zellen entstehen am Ende?</li>
+      </ol>
+      <p class="small">→ Arbeitsblatt Meiose, Aufgabe 3</p>
+    </div>
+  </div>
+</section>
+
+<section class="st" data-l="meiose" data-t="Meiose Schritt für Schritt">
+  <h1><span class="kicker">Stunde 2 · Station 4</span>Meiose Schritt für Schritt</h1>
+  <div class="stepper" data-stepper="meiose">
+    <div class="stage"><svg viewBox="0 0 800 360"></svg>
+      <div class="stagebar"></div>
+      <div style="display:flex;gap:.5rem"><button class="btn ghost prev">◀ zurück</button><button class="btn next">weiter ▶</button></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>väterlicher Herkunft</span><span><i style="background:var(--red)"></i>mütterlicher Herkunft</span><span>Modell mit 2n = 4 (Mensch: 2n = 46)</span></div>
+    </div>
+    <div class="counter"></div>
+  </div>
+</section>
+
+<section class="st" data-l="meiose" data-t="Mann und Frau">
+  <h1><span class="kicker">Stunde 2 · Station 5</span>Meiose beim Mann und bei der Frau</h1>
+  <div class="grid g2">
+    <div class="card"><svg viewBox="0 0 420 300" id="sexm"></svg>
+      <div class="small">Modell mit nur einem homologen Paar (n = 1); beim Menschen: 46 → 23</div><h3>♂ Mann (Hoden)</h3><div>Aus einer Ausgangszelle entstehen <b>4 gleich große Spermienzellen</b> mit je 23 Chromosomen.</div></div>
+    <div class="card"><svg viewBox="0 0 420 300" id="sexf"></svg>
+      <div class="small">Modell mit nur einem homologen Paar (n = 1); beim Menschen: 46 → 23</div><h3>♀ Frau (Eierstock)</h3><div>Aus einer Ausgangszelle entstehen <b>1 große Eizelle</b> und <b>3 kleine Polkörperchen</b> (verkümmern), alle mit 23 Chromosomen.</div></div>
+  </div>
+  <div class="box info"><b>Warum ist die Eizelle so groß?</b> Die Eizelle gibt fast ihr ganzes Zellplasma mit Nährstoffen und Zellorganellen weiter. Damit versorgt sie die Zygote in den ersten Tagen, bis sich der Embryo in der Gebärmutter eingenistet hat. Die Spermienzelle bringt dagegen fast nur ihren Zellkern mit.</div>
+</section>
+
+<section class="st" data-l="meiose" data-t="Vergleich">
+  <h1><span class="kicker">Stunde 2 · Station 6</span>Mitose und Meiose im Vergleich</h1>
+  <table class="t cmp">
+    <tr><th></th><th><span class="tag mit">Mitose</span></th><th><span class="tag mei">Meiose</span></th></tr>
+    <tr><td><b>Wo?</b></td><td>Körperzellen (Haut, Darm, Knochenmark …)</td><td>nur Keimdrüsen: Hoden, Eierstöcke</td></tr>
+    <tr><td><b>Wozu?</b></td><td>Wachstum, Erneuerung, Wundheilung, ungeschlechtliche Fortpflanzung</td><td>Bildung der Geschlechtszellen für die geschlechtliche Fortpflanzung</td></tr>
+    <tr><td><b>Anzahl Teilungen</b></td><td>1</td><td>2 (1. und 2. Reifeteilung)</td></tr>
+    <tr><td><b>Anzahl Tochterzellen</b></td><td>2</td><td>4</td></tr>
+    <tr><td><b>Chromosomen je Tochterzelle (Mensch)</b></td><td>46 Ein-Chromatid-Chr. · diploid (2n)</td><td>23 Ein-Chromatid-Chr. · haploid (n)</td></tr>
+    <tr><td><b>Anordnung in der Metaphase</b></td><td>Chromosomen <b>einzeln</b></td><td>Metaphase I: homologe Chromosomen <b>paarweise</b></td></tr>
+    <tr><td><b>Was wird getrennt?</b></td><td>die Chromatiden</td><td>1. Reifeteilung: die homologen Chromosomen<br>2. Reifeteilung: die Chromatiden</td></tr>
+    <tr><td><b>Tochterzellen genetisch …</b></td><td>identisch mit der Mutterzelle</td><td>verschieden (neue Kombinationen)</td></tr>
+  </table>
+  <h2>Die drei häufigsten Verwechslungen</h2>
+  <div class="grid g3">
+    <div class="box warn" style="margin:0"><b>„Nach der 1. Reifeteilung hat jede Zelle 23 Ein-Chromatid-Chromosomen.“</b><br>Falsch: Es sind <b>23 Zwei-Chromatiden-Chromosomen</b>. Haploid ist die Zelle aber schon!</div>
+    <div class="box warn" style="margin:0"><b>„Haploid heißt: Die Chromosomen haben nur ein Chromatid.“</b><br>Falsch: Haploid heißt, von jedem Chromosom gibt es nur <b>ein Exemplar</b> statt eines Paares.</div>
+    <div class="box warn" style="margin:0"><b>„Meiose findet im ganzen Körper statt.“</b><br>Falsch: Meiose gibt es <b>nur in Hoden und Eierstöcken</b>. Alle anderen Zellen teilen sich durch Mitose.</div>
+  </div>
+</section>
+
+<section class="st" data-l="meiose" data-t="Sicherung AB Meiose">
+  <h1><span class="kicker">Stunde 2 · Sicherung</span>Lösungen Arbeitsblatt Meiose</h1>
+  <details class="sol"><summary>Aufgabe 1: Warum muss die Chromosomenzahl halbiert werden?</summary><div class="body">
+    <table class="t">
+      <tr><th></th><th>Eltern (Körperzelle)</th><th>Kind</th><th>Enkel</th><th>Urenkel</th></tr>
+      <tr><td>Chromosomen, wenn Geschlechtszellen 46 hätten</td><td class="c">46</td><td class="c big">92</td><td class="c big">184</td><td class="c big">368</td></tr>
+    </table>
+    <p><b>1b)</b> Die Chromosomenzahl würde sich in jeder Generation verdoppeln. Damit sie konstant bei 46 bleibt, müssen Spermienzelle und Eizelle nur <b>23 Chromosomen</b> (einen <b>haploiden</b> Satz) enthalten: 23 + 23 = 46.</p>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 2: diploid oder haploid?</summary><div class="body">
+    <table class="t">
+      <tr><th>Zelle</th><th>Chromosomenzahl</th><th>diploid / haploid</th><th>entstanden durch …</th></tr>
+      <tr><td>Hautzelle</td><td class="c">46</td><td><span class="tag n2">2n</span> diploid</td><td>Mitose</td></tr>
+      <tr><td>Spermienzelle</td><td class="c">23</td><td><span class="tag n1">n</span> haploid</td><td>Meiose</td></tr>
+      <tr><td>Zygote</td><td class="c">46</td><td><span class="tag n2">2n</span> diploid</td><td>Befruchtung</td></tr>
+      <tr><td>Eizelle</td><td class="c">23</td><td><span class="tag n1">n</span> haploid</td><td>Meiose</td></tr>
+      <tr><td>Muskelzelle</td><td class="c">46</td><td><span class="tag n2">2n</span> diploid</td><td>Mitose</td></tr>
+      <tr><td>Ausgangszelle im Hoden (vor der Meiose)</td><td class="c">46</td><td><span class="tag n2">2n</span> diploid</td><td>Mitose</td></tr>
+    </table>
+    <p><b>Definitionen:</b> <b>diploid (2n)</b>: Von jedem Chromosom sind zwei Exemplare (ein homologes Paar) vorhanden. <b>haploid (n)</b>: Von jedem Chromosom ist nur ein Exemplar vorhanden. <b>Homologe Chromosomen</b> sind gleich gebaute Chromosomen; eins stammt vom Vater, eins von der Mutter.</p>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 3: Ablauf der Meiose beim Menschen</summary><div class="body">
+    <table class="t">
+      <tr><th></th><th>Ausgangszelle (nach der Verdopplung)</th><th>nach der 1. Reifeteilung</th><th>nach der 2. Reifeteilung</th></tr>
+      <tr><td>Anzahl Zellen</td><td class="c">1</td><td class="c">2</td><td class="c">4</td></tr>
+      <tr><td>Chromosomen je Zelle</td><td class="c big">46</td><td class="c big">23</td><td class="c big">23</td></tr>
+      <tr><td>Ein- oder Zwei-Chromatiden-Chr.?</td><td>Zwei-Chromatiden</td><td><b>Zwei-Chromatiden</b></td><td>Ein-Chromatid</td></tr>
+      <tr><td>Chromatiden je Zelle</td><td class="c">92</td><td class="c">46</td><td class="c">23</td></tr>
+      <tr><td>diploid oder haploid?</td><td>diploid (2n)</td><td><b>haploid (n)</b></td><td>haploid (n)</td></tr>
+    </table>
+    <p><b>3b)</b> In der <b>1. Reifeteilung</b> werden die <b>homologen Chromosomen</b> (Paare) getrennt → Reduktionsteilung. In der <b>2. Reifeteilung</b> werden die <b>Chromatiden</b> getrennt, wie bei einer Mitose.</p>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 4: Richtig oder falsch?</summary><div class="body">
+    <table class="t">
+      <tr><th>Aussage</th><th></th><th>Korrektur</th></tr>
+      <tr><td>a) Eine Hautzelle des Menschen enthält 23 Chromosomen.</td><td class="no">falsch</td><td>46 Chromosomen (diploid)</td></tr>
+      <tr><td>b) Eine Eizelle enthält 23 Chromosomen.</td><td class="yes">richtig</td><td></td></tr>
+      <tr><td>c) In der Metaphase I ordnen sich die homologen Chromosomen paarweise in der Äquatorialebene an.</td><td class="yes">richtig</td><td></td></tr>
+      <tr><td>d) Nach der 1. Reifeteilung enthält jede Zelle 23 Ein-Chromatid-Chromosomen.</td><td class="no">falsch</td><td>23 <b>Zwei-Chromatiden</b>-Chromosomen</td></tr>
+      <tr><td>e) In der 2. Reifeteilung werden die homologen Chromosomen getrennt.</td><td class="no">falsch</td><td>Getrennt werden die <b>Chromatiden</b> (homologe Chromosomen: 1. Reifeteilung).</td></tr>
+      <tr><td>f) Eine Zelle mit 46 Zwei-Chromatiden-Chromosomen enthält 92 Chromatiden.</td><td class="yes">richtig</td><td></td></tr>
+      <tr><td>g) Meiose findet in allen Zellen des Körpers statt.</td><td class="no">falsch</td><td>nur in Hoden und Eierstöcken</td></tr>
+    </table>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 5: Vergleich Mitose – Meiose</summary><div class="body">
+    <p>Siehe Station 6 (Vergleichstabelle). Kurzfassung:</p>
+    <table class="t cmp">
+      <tr><th></th><th>Mitose</th><th>Meiose</th></tr>
+      <tr><td>Ort</td><td>Körperzellen</td><td>Hoden, Eierstöcke</td></tr>
+      <tr><td>Anzahl Teilungen</td><td>1</td><td>2</td></tr>
+      <tr><td>Anzahl Tochterzellen</td><td>2</td><td>4</td></tr>
+      <tr><td>Chromosomen je Tochterzelle (Mensch)</td><td>46 (diploid)</td><td>23 (haploid)</td></tr>
+      <tr><td>Tochterzellen genetisch identisch?</td><td>ja</td><td>nein</td></tr>
+      <tr><td>Homologe Chromosomen paarweise angeordnet?</td><td>nein</td><td>ja (Metaphase I)</td></tr>
+    </table>
+  </div></details>
+  <details class="sol"><summary>Aufgabe 6 ★: Meiose bei Mann und Frau (Buch, Material B, Aufgabe 5 und 6)</summary><div class="body">
+    <p><b>Mann:</b> Aus einer Ausgangszelle entstehen 4 gleich große Spermienzellen. <b>Frau:</b> Die Zellteilungen sind ungleich: Es entstehen 1 große Eizelle und 3 kleine Polkörperchen, die verkümmern. Alle vier Zellen sind haploid (23 Chromosomen).</p>
+    <p><b>Vermutung:</b> Die Eizelle erhält fast das gesamte Zellplasma mit Nährstoffen und Organellen. Damit kann sie die Zygote und den frühen Embryo versorgen, bis er sich in der Gebärmutter eingenistet hat.</p>
+  </div></details>
+</section>
+<footer class="cred">erstellt von Kirsten Effner · Filme: kap3_Mitose / kap4_Meiose · Schemazeichnungen: Modell mit 2n = 4</footer>
+</main>
+
+<div class="navfoot">
+  <button class="btn ghost" id="prevSt">◀ vorherige Station</button>
+  <span class="where" id="where"></span>
+  <span class="kbd">Tasten: ← → Stationen · F Vollbild</span>
+  <button class="btn" id="nextSt">nächste Station ▶</button>
+</div>
+
+<script>
+/* ---------- Zeichenhilfen ---------- */
+const BLUE='#2f6fb5', RED='#c8323c', CELL='#fbe3a2', CELLS='#d9a83a', NUC='#f6d0d8', NUCS='#b88a95';
+const L=70, S=42, W=11;
+function chromo2(x,y,len,col,rot=0,w=W){ // Zwei-Chromatiden-Chromosom (X)
+  const h=len/2, g=w*0.85, cr=Math.max(4.2,w*0.4);
+  return `<g transform="rotate(${rot} ${x} ${y})" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M${x-g} ${y-h} L${x-w*0.23} ${y} L${x-g} ${y+h}"/><path d="M${x+g} ${y-h} L${x+w*0.23} ${y} L${x+g} ${y+h}"/>
+  <circle cx="${x}" cy="${y}" r="${cr}" fill="#222" stroke="none"/></g>`;
+}
+function chromo1(x,y,len,col,rot=0,w=W){ // Ein-Chromatid-Chromosom (gerade)
+  const h=len/2, cr=Math.max(4.2,w*0.4);
+  return `<g transform="rotate(${rot} ${x} ${y})"><path d="M${x} ${y-h} L${x} ${y+h}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>
+  <circle cx="${x}" cy="${y}" r="${cr}" fill="#222"/></g>`;
+}
+function chromoV(x,y,len,col,dir){ // Ein-Chromatid-Chromosom in der Anaphase (V, Zentromer voraus)
+  const h=len/2*0.85, d=-dir*len*0.32;
+  return `<g><path d="M${x+d} ${y-h} L${x} ${y} L${x+d} ${y+h}" stroke="${col}" stroke-width="${W}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="${x}" cy="${y}" r="4.2" fill="#222"/></g>`;
+}
+function cell(cx,cy,rx,ry){return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${CELL}" stroke="${CELLS}" stroke-width="4"/>`}
+function pinched(cxa,cxb,cy,rx,ry){ return `<ellipse cx="${cxa}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${CELL}" stroke="${CELLS}" stroke-width="5"/><ellipse cx="${cxb}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${CELL}" stroke="${CELLS}" stroke-width="5"/><ellipse cx="${cxa}" cy="${cy}" rx="${rx-2.5}" ry="${ry-2.5}" fill="${CELL}"/>`;}
+function nucleus(cx,cy,r,dashed){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${NUC}" fill-opacity=".55" stroke="${NUCS}" stroke-width="3" ${dashed?'stroke-dasharray="8 7"':''}/>`}
+function centriole(x,y){return `<g fill="#6a4c93"><rect x="${x-9}" y="${y-4}" width="18" height="8" rx="2"/><rect x="${x-4}" y="${y-9}" width="8" height="18" rx="2" opacity=".75"/></g>`}
+function spindle(px,py,targets){return targets.map(t=>`<line x1="${px}" y1="${py}" x2="${t[0]}" y2="${t[1]}" stroke="#8b8f99" stroke-width="1.6"/>`).join('')}
+function chromatin(cx,cy,col,seed,dbl){
+  const off=[[-38,-30],[30,-38],[-32,28],[34,24]][Math.round(seed)%4];
+  const x0=cx+off[0], y0=cy+off[1]; const pts=[];
+  for(let i=0;i<8;i++){ pts.push([x0+Math.sin(i*1.9+seed)*16, y0-26+i*7.5+Math.cos(i*2.3)*3]); }
+  const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  let s=`<path d="${d}" stroke="${col}" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`;
+  if(dbl) s+=`<path d="${d}" transform="translate(5 2)" stroke="${col}" stroke-width="2.6" fill="none" stroke-linejoin="round" opacity=".85"/>`;
+  return s;
+}
+function label(x,y,t,anchor='middle',size=17,col='#333'){return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-family="Segoe UI,Arial" fill="${col}">${t}</text>`}
+function plane(x,y1,y2){return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#999" stroke-dasharray="4 5" stroke-width="1.5"/>`}
+
+/* ---------- Mitose-Stadien ---------- */
+const C=[400,180];
+const MIT=[
+ {t:'Interphase (G1)', d:'Die Chromosomen liegen als dünne, lange Fäden (Chromatin) im Zellkern. Jedes Chromosom besteht aus <b>einem</b> Chromatid. Die Zelle arbeitet und wächst.',
+  n:['46','Ein-Chromatid-Chromosomen','46','diploid (2n)'], m:['4','4'],
+  svg:()=>cell(400,180,230,150)+nucleus(400,180,100)+chromatin(400,180,BLUE,0)+chromatin(400,180,RED,1)+chromatin(400,180,BLUE,2)+chromatin(400,180,RED,3)+centriole(400,50)},
+ {t:'Interphase (S- und G2-Phase)', d:'In der <b>S-Phase</b> wird jedes Chromatid kopiert. Jetzt besteht jedes Chromosom aus <b>zwei identischen Chromatiden</b>. Die Anzahl der Chromosomen bleibt gleich!',
+  n:['46','Zwei-Chromatiden-Chromosomen','92','diploid (2n)'], m:['4','8'],
+  svg:()=>cell(400,180,230,150)+nucleus(400,180,100)+chromatin(400,180,BLUE,0,1)+chromatin(400,180,RED,1,1)+chromatin(400,180,BLUE,2,1)+chromatin(400,180,RED,3,1)+centriole(390,50)+centriole(412,50)},
+ {t:'Prophase', d:'Die Chromosomen verdichten sich durch Aufwickeln und werden sichtbar. Kernhülle und Kernkörperchen lösen sich auf. Von den Zentralkörperchen aus bilden sich Spindelfasern.',
+  n:['46','Zwei-Chromatiden-Chromosomen','92','diploid (2n)'], m:['4','8'],
+  svg:()=>cell(400,180,230,150)+spindle(200,180,[[300,120],[300,240],[330,180]])+spindle(600,180,[[500,120],[500,240],[470,180]])+nucleus(400,180,100,1)+chromo2(360,140,L,BLUE,-20)+chromo2(440,135,L,RED,25)+chromo2(370,225,S,RED,35)+chromo2(435,220,S,BLUE,-10)+centriole(200,180)+centriole(600,180)},
+ {t:'Metaphase', d:'Die Chromosomen sind maximal verdichtet. Sie werden <b>einzeln</b> (nicht paarweise!) in der Äquatorialebene angeordnet. Die Spindelfasern setzen an den Zentromeren an.',
+  n:['46','Zwei-Chromatiden-Chromosomen','92','diploid (2n)'], m:['4','8'],
+  svg:()=>{const ys=[78,148,222,282], ls=[L,L,S,S], cs=[BLUE,RED,RED,BLUE];
+   return cell(400,180,230,150)+plane(400,30,330)+spindle(200,180,ys.map(y=>[392,y]))+spindle(600,180,ys.map(y=>[408,y]))+ys.map((y,i)=>chromo2(400,y,ls[i],cs[i])).join('')+centriole(200,180)+centriole(600,180)+label(400,350,'Äquatorialebene','middle',15,'#777')}},
+ {t:'Anaphase', d:'Die Spindelfasern verkürzen sich. Die beiden Chromatiden jedes Chromosoms werden am Zentromer getrennt und zu den <b>entgegengesetzten Polen</b> gezogen. Jedes Chromatid ist jetzt ein <b>Ein-Chromatid-Chromosom</b>.',
+  n:['2 × 46','Ein-Chromatid-Chromosomen (wandern auseinander)','92','an jedem Pol: 2n'], m:['2 × 4','8'],
+  svg:()=>{const ys=[78,148,222,282], ls=[L,L,S,S], cs=[BLUE,RED,RED,BLUE];
+   return cell(400,180,240,150)+spindle(190,180,ys.map(y=>[300,y]))+spindle(610,180,ys.map(y=>[500,y]))+ys.map((y,i)=>chromoV(300,y,ls[i],cs[i],-1)+chromoV(500,y,ls[i],cs[i],1)).join('')+centriole(190,180)+centriole(610,180)}},
+ {t:'Telophase', d:'Die Chromosomen entschrauben sich wieder. Um jede Chromosomengruppe bildet sich eine neue Kernhülle. Die Zelle schnürt sich in der Mitte ein.',
+  n:['je 46','Ein-Chromatid-Chromosomen','je 46','diploid (2n)'], m:['je 4','je 4'],
+  svg:()=>{const xs=[-27,-9,9,27], ls=[L,L,S,S], cs=[BLUE,RED,RED,BLUE];
+   return pinched(265,535,180,165,140)+[265,535].map(cx=>nucleus(cx,180,80,1)+xs.map((dx,i)=>chromo1(cx+dx*1.4,180,ls[i],cs[i])).join('')).join('')}},
+ {t:'Ergebnis: zwei Tochterzellen', d:'Es sind zwei <b>genetisch identische</b> Tochterzellen entstanden. Jede hat wieder <b>46 Chromosomen</b> wie die Mutterzelle. Vor der nächsten Teilung muss erneut verdoppelt werden (Interphase).',
+  n:['je 46','Ein-Chromatid-Chromosomen','je 46','diploid (2n)'], m:['je 4','je 4'],
+  svg:()=>{const xs=[-27,-9,9,27], ls=[L,L,S,S], cs=[BLUE,RED,RED,BLUE];
+   return [205,595].map(cx=>cell(cx,175,170,135)+nucleus(cx,175,80)+xs.map((dx,i)=>chromo1(cx+dx*1.4,175,ls[i],cs[i])).join('')).join('')+label(205,340,'Tochterzelle 1')+label(595,340,'Tochterzelle 2')}}
+];
+
+/* ---------- Meiose-Stadien ---------- */
+const MEI=[
+ {t:'Ausgangszelle (nach der Verdopplung)', d:'Eine diploide Zelle im Hoden bzw. Eierstock. Ihre Chromosomen wurden bereits verdoppelt: <b>46 Zwei-Chromatiden-Chromosomen</b> (23 homologe Paare).',
+  n:['46','Zwei-Chromatiden-Chromosomen','92','diploid (2n)'], m:['4','8'],
+  svg:()=>cell(400,180,230,150)+nucleus(400,180,100)+chromo2(360,140,L,BLUE,-20)+chromo2(440,135,L,RED,25)+chromo2(370,225,S,RED,35)+chromo2(435,220,S,BLUE,-10)},
+ {t:'Prophase I', d:'Die Chromosomen verdichten sich. <b>Neu gegenüber der Mitose:</b> Die homologen Chromosomen (väterlich + mütterlich) lagern sich <b>paarweise</b> zusammen. <span class="small">(Dabei können Stücke ausgetauscht werden: Crossing-over, siehe Film.)</span>',
+  n:['46 (23 Paare)','Zwei-Chromatiden-Chromosomen','92','diploid (2n)'], m:['4 (2 Paare)','8'],
+  svg:()=>cell(400,180,230,150)+nucleus(400,180,100,1)+chromo2(378,135,L,BLUE)+chromo2(410,135,L,RED)+chromo2(378,228,S,BLUE)+chromo2(410,228,S,RED)+`<ellipse cx="394" cy="135" rx="38" ry="46" fill="none" stroke="#888" stroke-dasharray="3 4"/><ellipse cx="394" cy="228" rx="38" ry="32" fill="none" stroke="#888" stroke-dasharray="3 4"/>`+centriole(200,180)+centriole(600,180)},
+ {t:'Metaphase I', d:'Die homologen Chromosomen ordnen sich <b>paarweise</b> in der Äquatorialebene an. Welches Chromosom des Paares nach links oder rechts zeigt, ist <b>Zufall</b>.',
+  n:['46 (23 Paare)','Zwei-Chromatiden-Chromosomen','92','diploid (2n)'], m:['4 (2 Paare)','8'],
+  svg:()=>{return cell(400,180,230,150)+plane(400,30,330)+spindle(200,180,[[380,120],[380,240]])+spindle(600,180,[[420,120],[420,240]])+chromo2(380,120,L,BLUE)+chromo2(420,120,L,RED)+chromo2(380,240,S,RED)+chromo2(420,240,S,BLUE)+centriole(200,180)+centriole(600,180)+label(400,350,'Äquatorialebene','middle',15,'#777')}},
+ {t:'Anaphase I', d:'Die <b>homologen Chromosomen</b> werden getrennt und zu den Polen gezogen. Die Chromosomen bleiben dabei <b>Zwei-Chromatiden-Chromosomen</b>!',
+  n:['2 × 23','Zwei-Chromatiden-Chromosomen (wandern auseinander)','92','an jedem Pol: n'], m:['2 × 2','8'],
+  svg:()=>cell(400,180,240,150)+spindle(190,180,[[290,120],[290,240]])+spindle(610,180,[[510,120],[510,240]])+chromo2(290,120,L,BLUE)+chromo2(290,240,S,RED)+chromo2(510,120,L,RED)+chromo2(510,240,S,BLUE)+centriole(190,180)+centriole(610,180)},
+ {t:'Telophase I – Ende der 1. Reifeteilung', d:'Zwei Tochterzellen entstehen. Jede hat nur noch <b>23 Chromosomen</b>, von jedem Paar eins → <b>haploid</b>. <br><b>Achtung:</b> Es sind noch <b>Zwei-Chromatiden-Chromosomen</b>! Die 1. Reifeteilung heißt <b>Reduktionsteilung</b>.',
+  n:['je 23','Zwei-Chromatiden-Chromosomen','je 46','haploid (n)'], m:['je 2','je 4'],
+  svg:()=>pinched(265,535,180,165,140)+nucleus(265,180,75,1)+nucleus(535,180,75,1)+chromo2(250,175,L,BLUE)+chromo2(290,175,S,RED)+chromo2(510,175,L,RED)+chromo2(550,175,S,BLUE)},
+ {t:'Metaphase II', d:'Die 2. Reifeteilung beginnt <b>ohne erneute Verdopplung</b>. In beiden Zellen ordnen sich die Chromosomen <b>einzeln</b> in der Äquatorialebene an, wie bei der Mitose.',
+  n:['je 23','Zwei-Chromatiden-Chromosomen','je 46','haploid (n)'], m:['je 2','je 4'],
+  svg:()=>[[205,BLUE,RED],[595,RED,BLUE]].map(([cx,c1,c2])=>cell(cx,180,175,140)+plane(cx,50,310)+spindle(cx-130,180,[[cx-8,125],[cx-8,235]])+spindle(cx+130,180,[[cx+8,125],[cx+8,235]])+chromo2(cx,125,L,c1)+chromo2(cx,235,S,c2)+centriole(cx-130,180)+centriole(cx+130,180)).join('')},
+ {t:'Anaphase II', d:'Jetzt werden – wie bei der Mitose – die <b>Chromatiden</b> getrennt und zu den Polen gezogen. Aus jedem Zwei-Chromatiden-Chromosom werden zwei Ein-Chromatid-Chromosomen.',
+  n:['je Zelle 2 × 23','Ein-Chromatid-Chromosomen (wandern auseinander)','je 46','an jedem Pol: n'], m:['je 2 × 2','je 4'],
+  svg:()=>[[205,BLUE,RED],[595,RED,BLUE]].map(([cx,c1,c2])=>cell(cx,180,185,140)+spindle(cx-140,180,[[cx-70,125],[cx-70,235]])+spindle(cx+140,180,[[cx+70,125],[cx+70,235]])+chromoV(cx-70,125,L,c1,-1)+chromoV(cx+70,125,L,c1,1)+chromoV(cx-70,235,S,c2,-1)+chromoV(cx+70,235,S,c2,1)+centriole(cx-140,180)+centriole(cx+140,180)).join('')},
+ {t:'Ergebnis: vier Geschlechtszellen', d:'Aus <b>einer</b> diploiden Ausgangszelle sind <b>vier haploide Zellen</b> mit je <b>23 Ein-Chromatid-Chromosomen</b> entstanden. Sie sind genetisch <b>verschieden</b>.',
+  n:['je 23','Ein-Chromatid-Chromosomen','je 23','haploid (n)'], m:['je 2','je 2'],
+  svg:()=>[[100,BLUE,RED],[300,BLUE,RED],[500,RED,BLUE],[700,RED,BLUE]].map(([cx,c1,c2])=>cell(cx,170,88,92)+nucleus(cx,170,50)+chromo1(cx-12,170,L,c1)+chromo1(cx+14,170,S,c2)).join('')+label(400,310,'Mann: 4 Spermienzellen · Frau: 1 Eizelle + 3 Polkörperchen','middle',17)},
+ {t:'Befruchtung: zurück zu 46', d:'Spermienzelle (23) + Eizelle (23) verschmelzen zur <b>Zygote</b> mit <b>46 Chromosomen</b>. Jetzt gibt es wieder homologe Paare: ein Chromosom vom Vater (blau), eins von der Mutter (rot). Aus der Zygote entsteht durch <b>Mitosen</b> ein neuer Mensch.',
+  n:['46 (23 Paare)','Ein-Chromatid-Chromosomen','46','diploid (2n)'], m:['4 (2 Paare)','4'],
+  svg:()=>`<path d="M60 150 q-30 -10 -45 10 t-40 5" stroke="#999" stroke-width="3" fill="none"/>`+`<ellipse cx="95" cy="150" rx="42" ry="30" fill="#dfe9f7" stroke="${BLUE}" stroke-width="3"/>`+chromo1(85,150,L*0.7,BLUE)+chromo1(105,150,S*0.7,BLUE)+label(95,205,'Spermienzelle: 23')+
+   `<circle cx="300" cy="150" r="85" fill="#fde7ea" stroke="${RED}" stroke-width="3"/>`+chromo1(285,150,L,RED)+chromo1(315,150,S,RED)+label(300,265,'Eizelle: 23')+
+   label(175,160,'+','middle',40)+label(440,160,'→','middle',44)+
+   cell(630,160,140,110)+nucleus(630,160,62)+chromo1(600,160,L,BLUE)+chromo1(620,160,L,RED)+chromo1(642,160,S,BLUE)+chromo1(662,160,S,RED)+label(630,300,'Zygote: 46 (diploid)','middle',18)}
+];
+
+function counterHTML(st,stages,i){
+  return `<h3>${i+1}. ${st.t}</h3><div class="desc">${st.d}</div>
+  <table class="ctab">
+   <tr><td></td><td class="m" style="text-align:left;font-weight:700;color:#333">Mensch</td><td class="m">Modell im Bild</td></tr>
+   <tr><td>Chromosomen je Zelle<br><span class="small">(= Zentromere zählen)</span></td><td class="v">${st.n[0]}</td><td class="m">${st.m[0]}</td></tr>
+   <tr><td>Art der Chromosomen</td><td colspan="2">${st.n[1]}</td></tr>
+   <tr><td>Chromatiden je Zelle</td><td class="v">${st.n[2]}</td><td class="m">${st.m[1]}</td></tr>
+   <tr><td>Chromosomensatz</td><td colspan="2"><b>${st.n[3]}</b></td></tr>
+  </table>`;
+}
+function initStepper(root,stages){
+  const svg=root.querySelector('svg'), bar=root.querySelector('.stagebar'), ctr=root.querySelector('.counter');
+  let i=0;
+  bar.innerHTML=stages.map((s,k)=>`<button data-k="${k}">${k+1}. ${s.t.split(' – ')[0].split(':')[0]}</button>`).join('');
+  function show(k){ i=Math.max(0,Math.min(stages.length-1,k)); svg.innerHTML=stages[i].svg(); ctr.innerHTML=counterHTML(stages[i],stages,i);
+    bar.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
+    root.querySelector('.prev').disabled=i===0; root.querySelector('.next').disabled=i===stages.length-1; }
+  bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) show(+b.dataset.k)});
+  root.querySelector('.prev').onclick=()=>show(i-1); root.querySelector('.next').onclick=()=>show(i+1);
+  show(0);
+}
+initStepper(document.querySelector('[data-stepper="mitose"]'),MIT);
+initStepper(document.querySelector('[data-stepper="meiose"]'),MEI);
+
+/* ---------- Bau des Chromosoms ---------- */
+document.getElementById('anatomy').innerHTML=
+  chromo2(150,120,150,BLUE,0,20)+chromo1(400,120,150,BLUE,0,20)+
+  `<line x1="122" y1="60" x2="60" y2="30" stroke="#333"/>`+label(8,24,'Chromatid','start',16)+
+  `<line x1="178" y1="60" x2="240" y2="30" stroke="#333"/>`+label(244,24,'Chromatid','start',16)+
+  `<line x1="160" y1="120" x2="245" y2="120" stroke="#333"/>`+label(250,126,'Zentromer','start',16)+
+  `<line x1="410" y1="120" x2="455" y2="95" stroke="#333"/>`+label(430,88,'Zentromer','start',16)+
+  label(150,232,'Zwei-Chromatiden-Chromosom','middle',17)+label(150,252,'= 1 Chromosom · 2 Chromatiden','middle',14,'#666')+
+  label(400,232,'Ein-Chromatid-Chromosom','middle',17)+label(400,252,'= 1 Chromosom · 1 Chromatid','middle',14,'#666');
+
+/* ---------- Zählquiz ---------- */
+const CQ=[
+ {svg:chromo2(100,70,90,BLUE), a:'1 Chromosom · 2 Chromatiden'},
+ {svg:chromo1(70,70,90,RED)+chromo1(110,70,60,BLUE)+chromo1(145,70,60,RED), a:'3 Chromosomen · 3 Chromatiden'},
+ {svg:chromo2(45,70,90,BLUE)+chromo2(85,70,90,RED)+chromo2(130,70,55,BLUE)+chromo2(165,70,55,RED), a:'4 Chromosomen (2 homologe Paare) · 8 Chromatiden'},
+ {svg:chromo2(55,70,90,RED)+chromo2(105,70,60,BLUE)+chromo1(145,70,90,BLUE)+chromo1(170,70,50,RED), a:'4 Chromosomen · 6 Chromatiden'}
+];
+document.getElementById('countquiz').innerHTML=CQ.map((q,i)=>`<div class="qa" onclick="this.classList.toggle('on')"><svg viewBox="0 0 200 140">${q.svg}</svg><div><b>Bild ${i+1}</b></div><div class="ans">${q.a}</div></div>`).join('');
+
+/* ---------- Zellzyklus ---------- */
+(function(){
+ const cx=230,cy=230,R=190,r=95;
+ function arc(a0,a1,col,lab,lr){const p=a=>[cx+R*Math.cos(a),cy+R*Math.sin(a)], q=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  const [x0,y0]=p(a0),[x1,y1]=p(a1),[u0,v0]=q(a0),[u1,v1]=q(a1),lg=(a1-a0)>Math.PI?1:0, am=(a0+a1)/2;
+  return `<path d="M${x0} ${y0} A${R} ${R} 0 ${lg} 1 ${x1} ${y1} L${u1} ${v1} A${r} ${r} 0 ${lg} 0 ${u0} ${v0}Z" fill="${col}" stroke="#fff" stroke-width="4"/>`+
+   `<text x="${cx+lr*Math.cos(am)}" y="${cy+lr*Math.sin(am)}" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="700" font-family="Segoe UI,Arial">${lab}</text>`}
+ const d=Math.PI/180;
+ document.getElementById('cycle').innerHTML=
+  arc(-90*d,40*d,'#f4dc9b','G1',143)+arc(40*d,170*d,'#f0c27a','S',143)+arc(170*d,225*d,'#f4dc9b','G2',118)+arc(225*d,270*d,'#17808a','Mitose',150).replace('font-weight="700"','font-weight="700" fill="#fff"')+
+  `<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="22" font-weight="700" font-family="Segoe UI,Arial">Interphase</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="14" fill="#666" font-family="Segoe UI,Arial">G1 + S + G2</text>`+
+  (()=>{const P=(deg,rr=150)=>[cx+rr*Math.cos(deg*d),cy+rr*Math.sin(deg*d)];
+   const ic=(deg,f,rr)=>{const [x,y]=P(deg,rr);return f(x,y)};
+   return ic(-62,(x,y)=>chromo1(x,y,40,BLUE,0,8))+ic(62,(x,y)=>chromo1(x,y,40,BLUE,0,8))+ic(148,(x,y)=>chromo2(x,y,40,BLUE,0,8))+ic(197,(x,y)=>chromo2(x,y,30,BLUE,0,7),168)})();
+})();
+
+/* ---------- Generationen ---------- */
+(function(){
+ const row=document.getElementById('genrow'); const names=['Eltern','Kind','Enkel','Urenkel','Ururenkel']; let g=0;
+ function render(){ let h=''; for(let k=0;k<=g;k++){const n=46*Math.pow(2,k); h+=`<div class="col ${k?'badc':''}"><div class="small">${names[k]}</div><div class="num">${n}</div><div class="small">Chromosomen</div></div>`;} row.innerHTML=h+(g===0?'<div class="small" style="align-self:center">Annahme: Spermienzelle und Eizelle hätten je 46 Chromosomen wie eine Körperzelle.</div>':''); document.getElementById('genbtn').disabled=g>=4;}
+ document.getElementById('genbtn').onclick=()=>{g++;render()}; document.getElementById('genreset').onclick=()=>{g=0;render();document.getElementById('genreal').classList.remove('on')};
+ document.getElementById('gensol').onclick=()=>document.getElementById('genreal').classList.add('on'); render();
+})();
+
+/* ---------- Sortierspiel ---------- */
+(function(){
+ const items=[
+  ['Eine Schnittwunde am Finger heilt.','mit','Hautzellen teilen sich: Mitose.'],
+  ['Im Hoden entstehen Spermienzellen mit 23 Chromosomen.','mei','Halbierung auf 23: Meiose.'],
+  ['Ein Embryo wächst im Mutterleib.','mit','Wachstum durch Mitosen.'],
+  ['Im Eierstock reift eine Eizelle heran.','mei','Haploide Geschlechtszelle: Meiose.'],
+  ['Im Knochenmark werden Blutzellen gebildet.','mit','Körperzellen: Mitose.'],
+  ['Die Zygote teilt sich zum ersten Mal.','mit','Die Zygote ist eine diploide Körperzelle: Mitose, 46 → 46.'],
+  ['Eine Pflanze bildet in der Wurzelspitze neue Zellen.','mit','Wachstum: Mitose.'],
+  ['Aus einer Zelle mit 46 Chromosomen entstehen vier Zellen mit je 23.','mei','4 haploide Zellen: Meiose.']
+ ];
+ const box=document.getElementById('sortgame');
+ box.innerHTML=items.map((it,i)=>`<div class="sortcard" data-i="${i}"><div class="t">${it[0]}<div class="fb"></div></div><button class="m1">Mitose</button><button class="m2">Meiose</button></div>`).join('');
+ box.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const c=b.closest('.sortcard'), it=items[+c.dataset.i]; const pick=b.classList.contains('m1')?'mit':'mei';
+  c.classList.remove('ok','no'); c.classList.add(pick===it[1]?'ok':'no'); c.querySelector('.fb').innerHTML=(pick===it[1]?'✔ Richtig. ':'✘ Nicht ganz. ')+it[2];});
+})();
+
+/* ---------- Mann / Frau ---------- */
+(function(){
+ const ln=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#aaa" stroke-width="2"/>`;
+ const circ=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${CELL}" stroke="${CELLS}" stroke-width="${r>30?3:2}"/>`;
+ const start=circ(60,150,48)+chromo2(48,150,40,BLUE,0,9)+chromo2(74,150,40,RED,0,9)+label(60,225,'2n','middle',18)+label(60,30,'Ausgangszelle','middle',14,'#666');
+ const m=start+ln(108,150,159,85)+ln(108,150,159,215)+
+  circ(195,85,36)+chromo2(195,85,34,BLUE,0,8)+circ(195,215,36)+chromo2(195,215,34,RED,0,8)+label(195,140,'n','middle',15)+label(195,270,'n','middle',15)+
+  ln(231,85,318,40)+ln(231,85,318,115)+ln(231,215,318,190)+ln(231,215,318,262)+
+  [[340,40,BLUE],[340,115,BLUE],[340,190,RED],[340,265,RED]].map(([x,y,c])=>`<path d="M${x+22} ${y} q12 -8 24 0 t24 0" stroke="#888" stroke-width="2" fill="none"/><ellipse cx="${x}" cy="${y}" rx="22" ry="16" fill="${CELL}" stroke="${CELLS}" stroke-width="2.5"/>`+chromo1(x,y,20,c,0,7)).join('')+
+  label(195,20,'1. Reifeteilung','middle',13,'#666')+label(345,296,'4 Spermienzellen (n)','middle',14);
+ const f=start+ln(108,150,150,170)+ln(100,125,190,62)+
+  circ(205,170,58)+chromo2(205,170,34,RED,0,8)+label(205,250,'n','middle',15)+
+  circ(205,58,15)+chromo2(205,58,18,BLUE,0,5)+
+  ln(220,52,288,32)+ln(220,62,288,70)+ln(263,170,290,190)+ln(250,135,318,110)+
+  circ(300,30,11)+chromo1(300,30,12,BLUE,0,4)+circ(300,70,11)+chromo1(300,70,12,BLUE,0,4)+circ(330,110,11)+chromo1(330,110,12,RED,0,4)+
+  circ(355,200,58)+chromo1(355,200,26,RED,0,8)+label(355,280,'Eizelle (n)','middle',14)+
+  label(370,70,'3 Polkörperchen (n)','start',13,'#666').replace('x="370"','x="318"').replace('y="70"','y="62"')+
+  label(205,20,'1. Reifeteilung','middle',13,'#666');
+ document.getElementById('sexm').innerHTML=m; document.getElementById('sexf').innerHTML=f;
+})();
+/* ---------- Video-Fehlermeldung ---------- */
+document.querySelectorAll('video').forEach(v=>v.addEventListener('error',()=>{v.parentElement.querySelector('.vidmsg').style.display='block'},true));
+
+/* ---------- Navigation ---------- */
+const secs=[...document.querySelectorAll('section.st')];
+let lesson='mitose', idx=0;
+function lessonSecs(){return secs.filter(s=>s.dataset.l===lesson)}
+function render(){
+  document.body.classList.toggle('meiose',lesson==='meiose');
+  document.querySelectorAll('.lessons button').forEach(b=>b.classList.toggle('on',b.dataset.l===lesson));
+  const ls=lessonSecs(); secs.forEach(s=>s.classList.remove('on')); ls[idx].classList.add('on');
+  document.getElementById('stations').innerHTML=ls.map((s,k)=>`<button data-k="${k}" class="${k===idx?'on':''}"><b>${k+1}</b>${s.dataset.t}</button>`).join('');
+  document.getElementById('where').textContent=(lesson==='mitose'?'Stunde 1 · Mitose':'Stunde 2 · Meiose')+` · Station ${idx+1} von ${ls.length}`;
+  document.getElementById('prevSt').disabled=(lesson==='mitose'&&idx===0);
+  document.getElementById('nextSt').disabled=(lesson==='meiose'&&idx===ls.length-1);
+  document.querySelectorAll('video').forEach(v=>{if(!v.closest('section').classList.contains('on')) v.pause()});
+  window.scrollTo({top:0});
+}
+document.getElementById('stations').addEventListener('click',e=>{const b=e.target.closest('button'); if(b){idx=+b.dataset.k;render()}});
+document.querySelectorAll('.lessons button').forEach(b=>b.onclick=()=>{lesson=b.dataset.l;idx=0;render()});
+function step(d){const ls=lessonSecs(); idx+=d;
+  if(idx>=ls.length){ if(lesson==='mitose'){lesson='meiose';idx=0} else idx=ls.length-1 }
+  if(idx<0){ if(lesson==='meiose'){lesson='mitose';idx=lessonSecs().length-1} else idx=0 }
+  render();}
+document.getElementById('prevSt').onclick=()=>step(-1); document.getElementById('nextSt').onclick=()=>step(1);
+document.getElementById('fsbtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='VIDEO'||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')step(1); else if(e.key==='ArrowLeft')step(-1); else if(e.key==='f'||e.key==='F')document.getElementById('fsbtn').click();});
+render();
+</script>
+</body>
+</html>
